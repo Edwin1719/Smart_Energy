@@ -1,0 +1,157 @@
+# Smart Energy - Git Ignore
+
+# ================================
+# ARCHIVOS SENSIBLES
+# ================================
+
+# Variables de entorno con API keys
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
+smart_energy.log
+
+# Base de datos local
+*.db
+*.sqlite
+*.sqlite3
+
+# ================================
+# PYTHON
+# ================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ================================
+# IDE
+# ================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# ================================
+# SISTEMA OPERATIVO
+# ================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# ================================
+# ARCHIVOS TEMPORALES
+# ================================
+
+# Archivos temporales del sistema
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Cachés
+.cache/
+.npm
+.yarn
+
+# ================================
+# DATOS SENSIBLES DEL PROYECTO
+# ================================
+
+# API keys backup
+api_keys/
+credentials/
+
+# Datos de clientes (si los hubiera)
+client_data/
+customer_info/
+
+# Reportes generados con información sensible
+reports/private/
+exports/confidential/
+
+# ================================
+# ARCHIVOS DE CONFIGURACIÓN LOCAL
+# ================================
+
+# Configuraciones específicas del desarrollador
+config/local.json
+config/dev.json
+settings/personal.yaml
+
+# ================================
+# ARCHIVOS GENERADOS POR EL PROYECTO
+# ================================
+
+# Cache de precios y otros
+cache/
+
+# Resultados de analisis
+resultado_smart_energy.json

@@ -1,0 +1,145 @@
+{
+  "technical_defaults": {
+    "autonomia_dias": 2,
+    "dod_bateria": 0.50,
+    "eficiencia_inversor": 0.95,
+    "perdidas_sistema": 0.15,
+    "tracker_threshold": 0.15,
+    "inclinacion_base": "latitud_sitio",
+    "degradacion_anual_paneles": 0.007,
+    "vida_util_sistema": 25,
+    "factor_seguridad": 1.25
+  },
+  "project_defaults": {
+    "tasa_descuento": {
+      "Colombia": 0.12,
+      "Chile": 0.08,
+      "default": 0.10
+    },
+    "costes_om_porcentaje": 0.015,
+    "contingencia_porcentaje": 0.10
+  },
+  "geographic_factors": {
+    "hemisferio_norte": {
+      "azimuth_optimo": 180,
+      "descripcion": "Sur verdadero"
+    },
+    "hemisferio_sur": {
+      "azimuth_optimo": 0,
+      "descripcion": "Norte verdadero"
+    },
+    "zona_ecuatorial": {
+      "latitud_limite": 15,
+      "inclinacion_minima": 15,
+      "descripcion": "Inclinacion minima para limpieza automatica"
+    }
+  },
+  "equipment_specifications": {
+    "paneles": {
+      "area_promedio_m2": 2.0,
+      "factor_espaciado": 1.3,
+      "vida_util_anos": 25,
+      "garantia_produccion_anos": 25,
+      "garantia_producto_anos": 12
+    },
+    "baterias": {
+      "voltaje_sistema_tipico": 48,
+      "vida_util_ciclos": {
+        "plomo_acido": 1500,
+        "agm": 2000,
+        "litio": 6000
+      },
+      "temperatura_operacion": {
+        "min": -10,
+        "max": 50
+      }
+    },
+    "inversores": {
+      "vida_util_anos": 15,
+      "garantia_anos": 5,
+      "eficiencia_tipica": 0.95,
+      "factor_sobredimensionado": 1.25
+    }
+  },
+  "safety_standards": {
+    "trabajo_altura": {
+      "altura_minima_epp": 1.8,
+      "certificacion_requerida": true,
+      "inspeccion_epp_frecuencia": "mensual"
+    },
+    "electrico": {
+      "voltaje_max_sin_proteccion": 50,
+      "resistencia_tierra_max_ohm": 5,
+      "aislamiento_min_mohm": 1
+    },
+    "climatico": {
+      "velocidad_viento_max_mps": 10,
+      "temperatura_trabajo_max": 35,
+      "suspension_lluvia": true
+    }
+  },
+  "regulatory_compliance": {
+    "Colombia": {
+      "codigo_electrico": "RETIE",
+      "autoridad_regulatoria": "UPME",
+      "potencia_declaracion_kw": 1.0,
+      "iva_porcentaje": 0.19
+    },
+    "Chile": {
+      "codigo_electrico": "NCh Elec 4/2003",
+      "autoridad_regulatoria": "SEC",
+      "potencia_declaracion_kw": 1.0,
+      "iva_porcentaje": 0.19
+    }
+  },
+  "cost_factors": {
+    "transporte_porcentaje": {
+      "local": 0.05,
+      "nacional": 0.08,
+      "importado": 0.15
+    },
+    "mano_obra_usd_hora": {
+      "Colombia": {
+        "ingeniero": 25,
+        "electricista": 15,
+        "instalador": 12
+      },
+      "Chile": {
+        "ingeniero": 35,
+        "electricista": 22,
+        "instalador": 18
+      }
+    },
+    "precio_referencia_usd_wp": {
+      "paneles_tier1": 0.45,
+      "paneles_tier2": 0.35,
+      "paneles_locales": 0.40
+    }
+  },
+  "model_configuration": {
+    "openai": {
+      "model_name": "gpt-4",
+      "generate_kwargs": {
+        "temperature": 0.1,
+        "max_tokens": 2000
+      }
+    },
+    "anthropic": {
+      "model_name": "claude-3-sonnet-20240229",
+      "generate_kwargs": {
+        "temperature": 0.1,
+        "max_tokens": 2000
+      }
+    }
+  },
+  "api_endpoints": {
+    "pvgis": "https://re.jrc.ec.europa.eu/api/v5_2/PVcalc",
+    "solar_resource_backup": "https://power.larc.nasa.gov/api/",
+    "currency_exchange": "https://api.exchangerate-api.com/v4/latest/USD"
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file_path": "logs/smart_energy.log"
+  }
+}
